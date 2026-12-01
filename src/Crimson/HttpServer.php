@@ -7,9 +7,9 @@ namespace Crimson;
  * Contains HttpServer class.
  */
 
-use React\Http\Server;
+use React\Http\HttpServer as ReactHttpServer;
 use React\Socket\Server as Socket;
-use React\Http\Response;
+use React\Http\Message\Response;
 use React\EventLoop\Factory;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -35,7 +35,7 @@ class HttpServer {
   /**
    * The Http server.
    *
-   * @var \React\Http\Server
+   * @var \React\Http\HttpServer
    */
   protected $server;
 
@@ -85,7 +85,7 @@ class HttpServer {
       }
 
       $this->socket = new Socket($address . ':' . $port, $this->loop, $this->tls_options);
-      $this->server = new Server(function (ServerRequestInterface $request) {
+      $this->server = new ReactHttpServer($this->loop, function (ServerRequestInterface $request) {
         return $this->handleRequest($request);
       });
 
@@ -126,7 +126,7 @@ class HttpServer {
    * @param Psr\Http\Message\ServerRequestInterface $request
    *   The request object.
    *
-   * @return React\Http\Response
+   * @return React\Http\Message\Response
    */
   public function handleRequest(ServerRequestInterface $request) {
     $matched = $this->app->match($request);

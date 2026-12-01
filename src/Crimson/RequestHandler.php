@@ -8,7 +8,7 @@ namespace Crimson;
  */
 
 use Psr\Http\Message\ServerRequestInterface;
-use React\Http\Response;
+use React\Http\Message\Response;
 use React\EventLoop\Factory;
 
 /**
@@ -111,7 +111,7 @@ abstract class RequestHandler {
    * then the setDefaultHeaders() and onFinish() methods are not invoked and the
    * response is returned.
    *
-   * @return bool|React\Http\Response
+   * @return bool|React\Http\Message\Response
    */
   final public function finish() {
     if ($this->finished == TRUE) {
